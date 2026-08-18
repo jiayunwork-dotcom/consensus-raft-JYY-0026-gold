@@ -512,7 +512,7 @@ func (n *Node) Propose(cmd []byte) error {
 		return ErrNodeCrashed
 	}
 	if n.state != StateLeader {
-		return fmt.Errorf("not leader")
+		return ErrNotLeader
 	}
 	lastIdx, _ := n.raftLog.Last()
 	e := log.Entry{Term: n.currentTerm, Index: lastIdx + 1, Command: append([]byte(nil), cmd...)}

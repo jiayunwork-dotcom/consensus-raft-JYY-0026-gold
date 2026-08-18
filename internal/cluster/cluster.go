@@ -76,7 +76,7 @@ func (c *Cluster) Leader() uint64 {
 func (c *Cluster) Propose(cmd []byte) error {
 	leader := c.Leader()
 	if leader == 0 {
-		return nil
+		return node.ErrNotLeader
 	}
 	n := c.nodeByID(leader)
 	if err := n.Propose(cmd); err != nil {
